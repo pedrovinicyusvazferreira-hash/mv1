@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumo do Dia — TrafegoMV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">Trafego<span>MV</span></div>
+        <div class="sidebar__subtitle">Controle de Estoque</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link" data-page="dashboard">
+          <span class="nav-link__icon">&#9632;</span> Dashboard
+        </a>
+        <a href="produtos.html" class="nav-link" data-page="produtos">
+          <span class="nav-link__icon">&#9776;</span> Produtos
+        </a>
+        <a href="produto.html" class="nav-link" data-page="cadastro">
+          <span class="nav-link__icon">&#43;</span> Cadastrar
+        </a>
+        <a href="vender.html" class="nav-link" data-page="vender">
+          <span class="nav-link__icon">&#36;</span> Vender
+        </a>
+        <a href="resumo.html" class="nav-link" data-page="resumo">
+          <span class="nav-link__icon">&#128202;</span> Resumo do Dia
+        </a>
+      </nav>
+      <div class="sidebar__footer">Sincronização automática</div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main">
+      <header class="header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Abrir menu">&#9776;</button>
+          <h1 class="header__title">Resumo do Dia</h1>
+        </div>
+        <input type="date" class="form-input" id="filtro-data" style="max-width:180px;">
+      </header>
+
+      <main class="content">
+        <section class="resumo-hero">
+          <div class="resumo-hero__title">Resumo de Vendas</div>
+          <div class="resumo-hero__date" id="resumo-data">—</div>
+          <div class="resumo-stats">
+            <div class="resumo-stat">
+              <div class="resumo-stat__label">Faturamento</div>
+              <div class="resumo-stat__value" id="resumo-faturamento">R$ 0,00</div>
+            </div>
+            <div class="resumo-stat">
+              <div class="resumo-stat__label">Vendas</div>
+              <div class="resumo-stat__value" id="resumo-qtd-vendas">0</div>
+            </div>
+            <div class="resumo-stat">
+              <div class="resumo-stat__label">Itens Vendidos</div>
+              <div class="resumo-stat__value" id="resumo-itens">0</div>
+            </div>
+            <div class="resumo-stat">
+              <div class="resumo-stat__label">Ticket Médio</div>
+              <div class="resumo-stat__value" id="resumo-ticket">R$ 0,00</div>
+            </div>
+            <div class="resumo-stat">
+              <div class="resumo-stat__label">Descontos</div>
+              <div class="resumo-stat__value" id="resumo-descontos">R$ 0,00</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">Vendas do Dia</h2>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Hora</th>
+                    <th>Itens</th>
+                    <th>Subtotal</th>
+                    <th>Desconto</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tb-vendas"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">Produtos Mais Vendidos</h2>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Faturamento</th>
+                  </tr>
+                </thead>
+                <tbody id="tb-top-produtos"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="utils.js"></script>
+  <script src="resumo.js"></script>
+</body>
+</html>

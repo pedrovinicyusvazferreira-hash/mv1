@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TrafegoMV - Controle de Estoque">
+  <title>Dashboard — TrafegoMV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Menu lateral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">Trafego<span>MV</span></div>
+        <div class="sidebar__subtitle">Controle de Estoque</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link" data-page="dashboard">
+          <span class="nav-link__icon">&#9632;</span> Dashboard
+        </a>
+        <a href="produtos.html" class="nav-link" data-page="produtos">
+          <span class="nav-link__icon">&#9776;</span> Produtos
+        </a>
+        <a href="produto.html" class="nav-link" data-page="cadastro">
+          <span class="nav-link__icon">&#43;</span> Cadastrar
+        </a>
+        <a href="vender.html" class="nav-link" data-page="vender">
+          <span class="nav-link__icon">&#36;</span> Vender
+        </a>
+        <a href="resumo.html" class="nav-link" data-page="resumo">
+          <span class="nav-link__icon">&#128202;</span> Resumo do Dia
+        </a>
+      </nav>
+      <div class="sidebar__footer">
+        Sincronização automática
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Área principal -->
+    <div class="main">
+      <header class="header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Abrir menu">&#9776;</button>
+          <h1 class="header__title">Dashboard</h1>
+        </div>
+        <div class="header__actions">
+          <span class="text-muted" id="data-atual"></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Indicadores KPI -->
+        <section class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card__label">Total de Produtos</div>
+            <div class="kpi-card__value" id="kpi-total-produtos">0</div>
+          </div>
+          <div class="kpi-card kpi-card--accent">
+            <div class="kpi-card__label">Estoque Total</div>
+            <div class="kpi-card__value" id="kpi-estoque-total">0</div>
+          </div>
+          <div class="kpi-card kpi-card--primary">
+            <div class="kpi-card__label">Valor do Estoque</div>
+            <div class="kpi-card__value" id="kpi-valor-estoque">R$ 0,00</div>
+          </div>
+          <div class="kpi-card kpi-card--warning">
+            <div class="kpi-card__label">Estoque Baixo</div>
+            <div class="kpi-card__value" id="kpi-estoque-baixo">0</div>
+          </div>
+          <div class="kpi-card kpi-card--danger">
+            <div class="kpi-card__label">Sem Estoque</div>
+            <div class="kpi-card__value" id="kpi-sem-estoque">0</div>
+          </div>
+          <div class="kpi-card kpi-card--success">
+            <div class="kpi-card__label">Faturamento do Dia</div>
+            <div class="kpi-card__value" id="kpi-faturamento">R$ 0,00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__label">Vendido Hoje</div>
+            <div class="kpi-card__value" id="kpi-vendido">0</div>
+          </div>
+        </section>
+
+        <!-- Botões rápidos -->
+        <section class="btn-group">
+          <a href="produto.html" class="btn btn--primary">&#43; Cadastrar Produto</a>
+          <a href="vender.html" class="btn btn--success">&#36; Registrar Venda</a>
+          <a href="resumo.html" class="btn btn--outline">&#128202; Resumo do Dia</a>
+          <button type="button" class="btn btn--outline" id="btn-exportar">&#8595; Exportar Backup</button>
+          <button type="button" class="btn btn--outline" id="btn-restaurar">&#8593; Restaurar Backup</button>
+          <input type="file" id="input-backup" accept=".json,application/json" class="hidden">
+        </section>
+
+        <!-- Gráficos -->
+        <section class="grid-4">
+          <div class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Produtos por Categoria</h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-categorias" class="chart-canvas"></canvas>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Vendas por Dia</h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-vendas" class="chart-canvas"></canvas>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Estoque por Categoria</h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-estoque" class="chart-canvas"></canvas>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Itens Vendidos por Dia</h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-quantidade" class="chart-canvas"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabelas -->
+        <section class="grid-2">
+          <div class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Últimos Produtos</h2>
+              <a href="produtos.html" class="btn btn--sm btn--outline">Ver todos</a>
+            </div>
+            <div class="panel__body">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Categoria</th>
+                      <th>Valor</th>
+                      <th>Estoque</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tb-ultimos-produtos"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Últimas Movimentações</h2>
+            </div>
+            <div class="panel__body">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Produto</th>
+                      <th>Tipo</th>
+                      <th>Qtd</th>
+                      <th>Data</th>
+                      <th>Hora</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tb-movimentacoes"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">Estoque Baixo</h2>
+            <a href="produtos.html" class="btn btn--sm btn--outline">Gerenciar</a>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Quantidade</th>
+                  </tr>
+                </thead>
+                <tbody id="tb-estoque-baixo"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

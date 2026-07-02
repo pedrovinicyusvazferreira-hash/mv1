@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Produto — TrafegoMV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">Trafego<span>MV</span></div>
+        <div class="sidebar__subtitle">Controle de Estoque</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link" data-page="dashboard">
+          <span class="nav-link__icon">&#9632;</span> Dashboard
+        </a>
+        <a href="produtos.html" class="nav-link" data-page="produtos">
+          <span class="nav-link__icon">&#9776;</span> Produtos
+        </a>
+        <a href="produto.html" class="nav-link" data-page="cadastro">
+          <span class="nav-link__icon">&#43;</span> Cadastrar
+        </a>
+        <a href="vender.html" class="nav-link" data-page="vender">
+          <span class="nav-link__icon">&#36;</span> Vender
+        </a>
+        <a href="resumo.html" class="nav-link" data-page="resumo">
+          <span class="nav-link__icon">&#128202;</span> Resumo do Dia
+        </a>
+      </nav>
+      <div class="sidebar__footer">Sincronização automática</div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main">
+      <header class="header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Abrir menu">&#9776;</button>
+          <h1 class="header__title" id="page-title">Cadastrar Produto</h1>
+        </div>
+        <a href="produtos.html" class="btn btn--outline btn--sm">&#8592; Voltar</a>
+      </header>
+
+      <main class="content">
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">Dados do Produto</h2>
+          </div>
+          <div class="panel__body panel__body--padded">
+            <form id="form-produto">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="codigo">Código <span>*</span></label>
+                  <input type="text" class="form-input" id="codigo" required placeholder="Ex: BEB001">
+                </div>
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="nome">Nome <span>*</span></label>
+                  <input type="text" class="form-input" id="nome" required placeholder="Nome do produto">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="categoria">Categoria <span>*</span></label>
+                  <input type="text" class="form-input" id="categoria" required placeholder="Ex: Bebidas" list="lista-categorias">
+                  <datalist id="lista-categorias"></datalist>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="precoVenda">Preço de Venda <span>*</span></label>
+                  <input type="number" class="form-input" id="precoVenda" required min="0" step="0.01" placeholder="0,00">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="estoque">Estoque <span>*</span></label>
+                  <input type="number" class="form-input" id="estoque" required min="0" step="1" placeholder="0">
+                </div>
+              </div>
+
+              <div class="form-actions mt-16">
+                <button type="submit" class="btn btn--primary" id="btn-salvar">Salvar Produto</button>
+                <button type="button" class="btn btn--danger hidden" id="btn-excluir">Excluir</button>
+                <a href="produtos.html" class="btn btn--outline">Cancelar</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="utils.js"></script>
+  <script src="produto.js"></script>
+</body>
+</html>

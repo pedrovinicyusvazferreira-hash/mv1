@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Venda — TrafegoMV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">Trafego<span>MV</span></div>
+        <div class="sidebar__subtitle">Controle de Estoque</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-link" data-page="dashboard">
+          <span class="nav-link__icon">&#9632;</span> Dashboard
+        </a>
+        <a href="produtos.html" class="nav-link" data-page="produtos">
+          <span class="nav-link__icon">&#9776;</span> Produtos
+        </a>
+        <a href="produto.html" class="nav-link" data-page="cadastro">
+          <span class="nav-link__icon">&#43;</span> Cadastrar
+        </a>
+        <a href="vender.html" class="nav-link" data-page="vender">
+          <span class="nav-link__icon">&#36;</span> Vender
+        </a>
+        <a href="resumo.html" class="nav-link" data-page="resumo">
+          <span class="nav-link__icon">&#128202;</span> Resumo do Dia
+        </a>
+      </nav>
+      <div class="sidebar__footer">Sincronização automática</div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main">
+      <header class="header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Abrir menu">&#9776;</button>
+          <h1 class="header__title">Registrar Venda</h1>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="venda-layout">
+          <!-- Busca de produtos -->
+          <div>
+            <div class="panel">
+              <div class="panel__header">
+                <h2 class="panel__title">Adicionar Produtos</h2>
+              </div>
+              <div class="panel__body panel__body--padded">
+                <input type="search" class="form-input" id="busca-produto" placeholder="Buscar por nome ou código..." autofocus>
+                <div id="lista-sugestoes" class="mt-16"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carrinho -->
+          <div class="carrinho">
+            <div class="panel">
+              <div class="panel__header">
+                <h2 class="panel__title">Carrinho</h2>
+                <button type="button" class="btn btn--sm btn--outline" id="btn-limpar">Limpar</button>
+              </div>
+              <div class="panel__body panel__body--padded">
+                <div id="carrinho-itens">
+                  <p class="text-muted">Nenhum item no carrinho</p>
+                </div>
+
+                <div class="form-group mt-16">
+                  <label class="form-label" for="desconto">Desconto (R$)</label>
+                  <input type="number" class="form-input" id="desconto" min="0" step="0.01" value="0">
+                </div>
+
+                <div class="carrinho-total">
+                  <div class="carrinho-total__row">
+                    <span>Subtotal</span>
+                    <span id="total-subtotal">R$ 0,00</span>
+                  </div>
+                  <div class="carrinho-total__row">
+                    <span>Desconto</span>
+                    <span id="total-desconto">R$ 0,00</span>
+                  </div>
+                  <div class="carrinho-total__row carrinho-total__row--final">
+                    <span>Total</span>
+                    <span id="total-final">R$ 0,00</span>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn--success btn--block mt-16" id="btn-finalizar">
+                  Finalizar Venda
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="utils.js"></script>
+  <script src="vender.js"></script>
+</body>
+</html>
